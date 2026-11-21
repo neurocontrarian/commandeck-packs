@@ -14,7 +14,7 @@
         "ssh",
         "diagnostics"
       ],
-      "pack_ver": "1.0.10",
+      "pack_ver": "1.0.11",
       "path": "linux/batocera/pack.toml",
       "sig": "linux/batocera/pack.sig",
       "signed": true
@@ -30,7 +30,7 @@
         "node",
         "development"
       ],
-      "pack_ver": "1.0.0",
+      "pack_ver": "1.1.0",
       "path": "linux/dev-tools/pack.toml",
       "sig": "linux/dev-tools/pack.sig",
       "signed": true
@@ -44,7 +44,7 @@
         "defaults",
         "essentials"
       ],
-      "pack_ver": "1.7.5",
+      "pack_ver": "1.7.7",
       "path": "linux/essentials/pack.toml",
       "sig": "linux/essentials/pack.sig",
       "signed": true
@@ -58,9 +58,27 @@
         "defaults",
         "hardware"
       ],
-      "pack_ver": "1.7.5",
+      "pack_ver": "1.7.7",
       "path": "linux/hardware/pack.toml",
       "sig": "linux/hardware/pack.sig",
+      "signed": true
+    },
+    {
+      "pack_id": "home-assistant-docker",
+      "name": "Home Assistant (Docker)",
+      "description": "The questions you would otherwise SSH in for: is it running, is my configuration valid, what failed to start, is my Zigbee stick seen, are backups happening - plus a restart that checks the configuration first and an update that wants a fresh backup. For Home Assistant running in a Docker container.",
+      "os": "linux",
+      "tags": [
+        "home-assistant",
+        "smart-home",
+        "docker",
+        "selfhosted",
+        "backup",
+        "diagnostics"
+      ],
+      "pack_ver": "1.0.1",
+      "path": "linux/home-assistant-docker/pack.toml",
+      "sig": "linux/home-assistant-docker/pack.sig",
       "signed": true
     },
     {
@@ -75,9 +93,27 @@
         "selfhosted",
         "ssh"
       ],
-      "pack_ver": "1.3.0",
+      "pack_ver": "1.4.0",
       "path": "linux/home-server-starter/pack.toml",
       "sig": "linux/home-server-starter/pack.sig",
+      "signed": true
+    },
+    {
+      "pack_id": "immich-docker",
+      "name": "Immich (Docker)",
+      "description": "The questions you would otherwise SSH in for: is every part running, where did the disk space go, are the database backups really happening - plus a safe update and the user list. For Immich running with Docker (compose or Portainer).",
+      "os": "linux",
+      "tags": [
+        "immich",
+        "photos",
+        "docker",
+        "selfhosted",
+        "backup",
+        "diagnostics"
+      ],
+      "pack_ver": "1.0.3",
+      "path": "linux/immich-docker/pack.toml",
+      "sig": "linux/immich-docker/pack.sig",
       "signed": true
     },
     {
@@ -92,7 +128,7 @@
         "selfhosted",
         "diagnostics"
       ],
-      "pack_ver": "1.0.14",
+      "pack_ver": "1.1.0",
       "path": "linux/jellyfin-docker/pack.toml",
       "sig": "linux/jellyfin-docker/pack.sig",
       "signed": true
@@ -111,7 +147,7 @@
         "selfhosted",
         "diagnostics"
       ],
-      "pack_ver": "1.0.16",
+      "pack_ver": "1.0.17",
       "path": "linux/jellyfin-systemd/pack.toml",
       "sig": "linux/jellyfin-systemd/pack.sig",
       "signed": true
@@ -125,7 +161,7 @@
         "defaults",
         "network"
       ],
-      "pack_ver": "1.7.5",
+      "pack_ver": "1.7.7",
       "path": "linux/network/pack.toml",
       "sig": "linux/network/pack.sig",
       "signed": true
@@ -142,7 +178,7 @@
         "selfhosted",
         "diagnostics"
       ],
-      "pack_ver": "1.0.5",
+      "pack_ver": "1.0.6",
       "path": "linux/plex-docker/pack.toml",
       "sig": "linux/plex-docker/pack.sig",
       "signed": true
@@ -161,7 +197,7 @@
         "selfhosted",
         "diagnostics"
       ],
-      "pack_ver": "1.0.3",
+      "pack_ver": "1.0.4",
       "path": "linux/plex-systemd/pack.toml",
       "sig": "linux/plex-systemd/pack.sig",
       "signed": true
@@ -177,7 +213,7 @@
         "node",
         "development"
       ],
-      "pack_ver": "1.0.0",
+      "pack_ver": "1.1.0",
       "path": "macos/dev-tools/pack.toml",
       "sig": "macos/dev-tools/pack.sig",
       "signed": true
@@ -191,7 +227,7 @@
         "defaults",
         "essentials"
       ],
-      "pack_ver": "1.7.5",
+      "pack_ver": "1.7.7",
       "path": "macos/essentials/pack.toml",
       "sig": "macos/essentials/pack.sig",
       "signed": true
@@ -205,7 +241,7 @@
         "defaults",
         "hardware"
       ],
-      "pack_ver": "1.7.5",
+      "pack_ver": "1.7.7",
       "path": "macos/hardware/pack.toml",
       "sig": "macos/hardware/pack.sig",
       "signed": true
@@ -219,7 +255,7 @@
         "defaults",
         "network"
       ],
-      "pack_ver": "1.7.5",
+      "pack_ver": "1.7.7",
       "path": "macos/network/pack.toml",
       "sig": "macos/network/pack.sig",
       "signed": true
@@ -235,7 +271,7 @@
         "node",
         "development"
       ],
-      "pack_ver": "1.0.0",
+      "pack_ver": "1.1.0",
       "path": "windows/dev-tools/pack.toml",
       "sig": "windows/dev-tools/pack.sig",
       "signed": true
@@ -249,7 +285,7 @@
         "defaults",
         "essentials"
       ],
-      "pack_ver": "1.7.5",
+      "pack_ver": "1.7.7",
       "path": "windows/essentials/pack.toml",
       "sig": "windows/essentials/pack.sig",
       "signed": true
@@ -263,7 +299,7 @@
         "defaults",
         "hardware"
       ],
-      "pack_ver": "1.7.5",
+      "pack_ver": "1.7.7",
       "path": "windows/hardware/pack.toml",
       "sig": "windows/hardware/pack.sig",
       "signed": true
@@ -277,45 +313,9 @@
         "defaults",
         "network"
       ],
-      "pack_ver": "1.7.5",
+      "pack_ver": "1.7.7",
       "path": "windows/network/pack.toml",
       "sig": "windows/network/pack.sig",
-      "signed": true
-    },
-    {
-      "pack_id": "immich-docker",
-      "name": "Immich (Docker)",
-      "description": "The questions you would otherwise SSH in for: is every part running, where did the disk space go, are the database backups really happening - plus a safe update and the user list. For Immich running with Docker (compose or Portainer).",
-      "os": "linux",
-      "tags": [
-        "immich",
-        "photos",
-        "docker",
-        "selfhosted",
-        "backup",
-        "diagnostics"
-      ],
-      "pack_ver": "1.0.2",
-      "path": "linux/immich-docker/pack.toml",
-      "sig": "linux/immich-docker/pack.sig",
-      "signed": true
-    },
-    {
-      "pack_id": "home-assistant-docker",
-      "name": "Home Assistant (Docker)",
-      "description": "The questions you would otherwise SSH in for: is it running, is my configuration valid, what failed to start, is my Zigbee stick seen, are backups happening - plus a restart that checks the configuration first and an update that wants a fresh backup. For Home Assistant running in a Docker container.",
-      "os": "linux",
-      "tags": [
-        "home-assistant",
-        "smart-home",
-        "docker",
-        "selfhosted",
-        "backup",
-        "diagnostics"
-      ],
-      "pack_ver": "1.0.0",
-      "path": "linux/home-assistant-docker/pack.toml",
-      "sig": "linux/home-assistant-docker/pack.sig",
       "signed": true
     }
   ]

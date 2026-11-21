@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "windows-dev-tools"
 name = "Developer Tools"
-pack_ver = "1.0.0"
+pack_ver = "1.1.0"
 os = "windows"
 category = "Development"
 description = "Git, Python and Node status at a glance. For people who code on the box, not just run a server."
@@ -17,7 +17,7 @@ tags = [
 [[button]]
 id = "dt-w01"
 name = "Git Status"
-command = "if (Get-Command git -ErrorAction SilentlyContinue) { git status } else { Write-Output 'Git is not installed. Get it from https://git-scm.com' }"
+command = '''Set-Location -LiteralPath '{{path}}' -ErrorAction Stop; if (Get-Command git -ErrorAction SilentlyContinue) { git status } else { Write-Output 'Git is not installed. Get it from https://git-scm.com' }'''
 icon_name = "git"
 color = "#dc8add"
 show_output = true
@@ -27,7 +27,7 @@ os = "windows"
 [[button]]
 id = "dt-w02"
 name = "Git Log"
-command = "if (Get-Command git -ErrorAction SilentlyContinue) { git log --oneline -15 } else { Write-Output 'Git is not installed. Get it from https://git-scm.com' }"
+command = '''Set-Location -LiteralPath '{{path}}' -ErrorAction Stop; if (Get-Command git -ErrorAction SilentlyContinue) { git log --oneline -15 } else { Write-Output 'Git is not installed. Get it from https://git-scm.com' }'''
 icon_name = "clock-history"
 color = "#c061cb"
 show_output = true

@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "linux-hardware"
 name = "Hardware"
-pack_ver = "1.7.5"
+pack_ver = "1.7.7"
 os = "linux"
 category = "Hardware"
 description = "Disk, memory, CPU, GPU and other hardware checks."
@@ -102,20 +102,9 @@ category = "Hardware"
 os = "linux"
 
 [[button]]
-id = "ncdu"
-name = "NCDU"
-command = "if command -v ncdu >/dev/null; then ncdu /; else echo \"ncdu is not installed.\"; if command -v apt-get >/dev/null; then PM=\"sudo apt-get install -y ncdu\"; elif command -v dnf >/dev/null; then PM=\"sudo dnf install -y ncdu\"; elif command -v pacman >/dev/null; then PM=\"sudo pacman -S --noconfirm ncdu\"; elif command -v zypper >/dev/null; then PM=\"sudo zypper install -y ncdu\"; elif command -v apk >/dev/null; then PM=\"sudo apk add ncdu\"; else PM=\"\"; fi; if [ -n \"$PM\" ]; then read -rp \"Install ncdu now? [y/N] \" a; case \"$a\" in [yY]*) eval \"$PM\" && ncdu /;; *) echo \"Skipped.\";; esac; else echo \"Please install ncdu with your package manager.\"; fi; fi"
-icon_name = "hdd"
-color = "#3584e4"
-tooltip = "Interactive disk usage analyzer (requires ncdu)"
-execution_mode = "terminal"
-category = "Hardware"
-os = "linux"
-
-[[button]]
 id = "btop"
 name = "btop"
-command = "if command -v btop >/dev/null; then btop; else echo \"btop is not installed.\"; if command -v apt-get >/dev/null; then PM=\"sudo apt-get install -y btop\"; elif command -v dnf >/dev/null; then PM=\"sudo dnf install -y btop\"; elif command -v pacman >/dev/null; then PM=\"sudo pacman -S --noconfirm btop\"; elif command -v zypper >/dev/null; then PM=\"sudo zypper install -y btop\"; elif command -v apk >/dev/null; then PM=\"sudo apk add btop\"; else PM=\"\"; fi; if [ -n \"$PM\" ]; then read -rp \"Install btop now? [y/N] \" a; case \"$a\" in [yY]*) eval \"$PM\" && btop;; *) echo \"Skipped.\";; esac; else echo \"Please install btop with your package manager.\"; fi; fi"
+command = "if command -v btop >/dev/null; then btop; else echo \"btop is not installed.\"; if command -v apt-get >/dev/null; then PM=\"sudo apt-get install -y btop\"; elif command -v dnf >/dev/null; then PM=\"sudo dnf install -y btop\"; elif command -v pacman >/dev/null; then PM=\"sudo pacman -S --noconfirm btop\"; elif command -v zypper >/dev/null; then PM=\"sudo zypper install -y btop\"; elif command -v apk >/dev/null; then PM=\"sudo apk add btop\"; else PM=\"\"; fi; if [ -n \"$PM\" ]; then read -t 60 -rp \"Install btop now? [y/N] \" a || { echo; echo \"No answer - skipped. (On a phone, install it from a computer.)\"; a=n; }; case \"$a\" in [yY]*) eval \"$PM\" && btop;; *) echo \"Skipped.\";; esac; else echo \"Please install btop with your package manager.\"; fi; fi"
 icon_name = "activity"
 color = "#5e5c64"
 tooltip = "Interactive resource monitor (requires btop)"

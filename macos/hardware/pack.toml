@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "macos-hardware"
 name = "Hardware"
-pack_ver = "1.7.5"
+pack_ver = "1.7.7"
 os = "macos"
 category = "Hardware"
 description = "Disk, memory, CPU, GPU and other hardware checks."
@@ -102,20 +102,9 @@ category = "Hardware"
 os = "macos"
 
 [[button]]
-id = "ncdu"
-name = "NCDU"
-command = "export PATH=\"$PATH:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin\"; if command -v ncdu >/dev/null; then ncdu /; else echo \"ncdu is not installed.\"; if command -v brew >/dev/null; then read -rp \"Install ncdu with Homebrew now? [y/N] \" a; case \"$a\" in [yY]*) brew install ncdu && ncdu /;; *) echo \"Skipped.\";; esac; else echo \"Homebrew is not installed - get it at https://brew.sh, then run: brew install ncdu\"; fi; fi"
-icon_name = "hdd"
-color = "#3584e4"
-tooltip = "Interactive disk usage analyzer (requires ncdu)"
-execution_mode = "terminal"
-category = "Hardware"
-os = "macos"
-
-[[button]]
 id = "btop"
 name = "btop"
-command = "export PATH=\"$PATH:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin\"; if command -v btop >/dev/null; then btop; else echo \"btop is not installed.\"; if command -v brew >/dev/null; then read -rp \"Install btop with Homebrew now? [y/N] \" a; case \"$a\" in [yY]*) brew install btop && btop;; *) echo \"Skipped.\";; esac; else echo \"Homebrew is not installed - get it at https://brew.sh, then run: brew install btop\"; fi; fi"
+command = "export PATH=\"$PATH:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin\"; if command -v btop >/dev/null; then btop; else echo \"btop is not installed.\"; if command -v brew >/dev/null; then read -t 60 -rp \"Install btop with Homebrew now? [y/N] \" a || { echo; echo \"No answer - skipped. (On a phone, install it from a computer.)\"; a=n; }; case \"$a\" in [yY]*) brew install btop && btop;; *) echo \"Skipped.\";; esac; else echo \"Homebrew is not installed - get it at https://brew.sh, then run: brew install btop\"; fi; fi"
 icon_name = "activity"
 color = "#5e5c64"
 tooltip = "Interactive resource monitor (requires btop)"

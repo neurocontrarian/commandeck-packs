@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "home-server-starter"
 name = "Home Server Starter"
-pack_ver = "1.3.0"
+pack_ver = "1.4.0"
 os = "linux"
 category = "Home Server"
 description = "One-click maintenance for a Docker home server over SSH: containers, services, connectivity. Pairs with the Linux defaults."
@@ -32,7 +32,7 @@ tooltip = "Show CPU, memory and network use per container (one snapshot)"
 [[button]]
 id = "hss-012"
 name = "Restart a container"
-command = '''sudo docker restart {{container}} && sleep 3 && sudo docker ps -a --filter name={{container}} --format "{{.Names}}: {{.Status}}"'''
+command = '''c="{{container}}"; sudo docker inspect "$c" >/dev/null 2>&1 || { sudo docker ps >/dev/null || exit $?; echo "No container named $c on this machine. The Running containers button lists the exact names."; exit 1; }; sudo docker restart "$c" >/dev/null || exit $?; sleep 3; sudo docker ps -a --filter "name=^/$c$" --format "{{.Names}}: {{.Status}}"'''
 icon_name = "arrow-clockwise"
 color = "#ffbe6f"
 show_output = true
@@ -42,7 +42,7 @@ tooltip = "Asks for a container name, restarts it, then reports whether it came 
 [[button]]
 id = "hss-013"
 name = "Container logs"
-command = "sudo docker logs --tail 50 {{container}} 2>&1"
+command = '''c="{{container}}"; sudo docker inspect "$c" >/dev/null 2>&1 || { sudo docker ps >/dev/null || exit $?; echo "No container named $c on this machine. The Running containers button lists the exact names."; exit 1; }; sudo docker logs --tail 50 "$c" 2>&1'''
 icon_name = "file-text"
 color = "#ffa348"
 show_output = true
@@ -51,18 +51,18 @@ tooltip = "Asks for a container name, shows its last 50 log lines"
 [[button]]
 id = "hss-014"
 name = "Update a container"
-command = '''dir=$(sudo docker inspect --format '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' {{container}} 2>/dev/null); if [ -z "$dir" ]; then echo "This container was not created by docker compose."; echo "Update it from Portainer instead: Containers > Recreate, with 'Pull latest image' enabled."; exit 0; fi; echo "Compose folder: $dir"; cd "$dir" && sudo docker compose pull && sudo docker compose up -d && sleep 5 && sudo docker ps -a --filter name={{container}} --format "{{.Names}}: {{.Status}}"'''
+command = '''c="{{container}}"; sudo docker inspect "$c" >/dev/null 2>&1 || { sudo docker ps >/dev/null || exit $?; echo "No container named $c on this machine. The Running containers button lists the exact names."; exit 1; }; dir=$(sudo docker inspect --format '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$c"); proj=$(sudo docker inspect --format '{{index .Config.Labels "com.docker.compose.project"}}' "$c"); svc=$(sudo docker inspect --format '{{index .Config.Labels "com.docker.compose.service"}}' "$c"); if [ -z "$dir" ] || [ -z "$svc" ] || [ ! -d "$dir" ]; then echo "The compose file for this container is not reachable from the server."; echo "Update it from Portainer instead: Containers > Recreate, with 'Pull latest image' enabled."; exit 0; fi; echo "Compose folder: $dir"; echo "Updating only the \"$svc\" service - the other containers of this folder are left alone."; cd "$dir" && sudo docker compose -p "$proj" pull "$svc" && sudo docker compose -p "$proj" up -d "$svc" && sleep 5 && { sudo docker ps --filter "name=^/$c$" --format "{{.Names}}: {{.Status}}" | grep . || { echo "The new image was pulled, but $c is not running now - look at its log."; exit 1; }; }'''
 icon_name = "cloud-download"
 color = "#62a0ea"
 show_output = true
 confirm_before_run = true
 timeout = 600
-tooltip = "Asks for a container name, finds its compose folder by itself, pulls the newer image and recreates it. Nothing to configure."
+tooltip = "Asks for a container name, finds its compose folder by itself, pulls the newer image and recreates that one container only. Nothing to configure."
 
 [[button]]
 id = "hss-016"
 name = "Stop a container"
-command = '''sudo docker stop {{container}} && echo "Stopped."'''
+command = '''c="{{container}}"; sudo docker inspect "$c" >/dev/null 2>&1 || { sudo docker ps >/dev/null || exit $?; echo "No container named $c on this machine. The Running containers button lists the exact names."; exit 1; }; sudo docker stop "$c" >/dev/null || exit $?; echo "Stopped."'''
 icon_name = "power"
 color = "#f66151"
 show_output = true
@@ -70,20 +70,29 @@ confirm_before_run = true
 tooltip = "Asks for a container name, then stops it"
 
 [[button]]
+id = "hss-017"
+name = "Start a container"
+command = '''c="{{container}}"; sudo docker inspect "$c" >/dev/null 2>&1 || { sudo docker ps >/dev/null || exit $?; echo "No container named $c on this machine. The Running containers button lists the exact names."; exit 1; }; sudo docker start "$c" >/dev/null || exit $?; sleep 3; sudo docker ps --filter "name=^/$c$" --format "{{.Names}}: {{.Status}}" | grep . || { echo "$c was started but stopped again at once - look at its log."; exit 1; }'''
+icon_name = "power"
+color = "#57e389"
+show_output = true
+tooltip = "Asks for a container name, starts it again if it was stopped, then checks that it stays up"
+
+[[button]]
 id = "hss-015"
 name = "Clean up Docker disk"
-command = "sudo docker system prune -f"
+command = '''sudo docker image prune -f || exit $?; sudo docker builder prune -f'''
 icon_name = "trash"
 color = "#f66151"
 show_output = true
 confirm_before_run = true
-tooltip = "Remove stopped containers, unused networks and dangling images to reclaim disk space"
+tooltip = "Remove leftover image layers from old updates and the build cache to reclaim disk space. Your containers, volumes and data are not touched."
 
 # ── Services ──────────────────────────────────────────────────────────────
 [[button]]
 id = "hss-021"
 name = "Service status"
-command = "systemctl status {{service}} --no-pager | head -20"
+command = '''out=$(systemctl status "{{service}}" --no-pager 2>&1); rc=$?; case "$rc" in 4) echo "There is no service called {{service}} on this machine."; exit 1;; esac; printf '%s\n' "$out" | head -20; [ "$rc" = 0 ] || { echo; echo "(This service is not running right now.)"; exit "$rc"; }'''
 icon_name = "info-circle"
 color = "#dc8add"
 show_output = true
@@ -92,7 +101,7 @@ tooltip = "Asks for a systemd service name, shows its status"
 [[button]]
 id = "hss-022"
 name = "Restart a service"
-command = '''systemctl restart {{service}} 2>/dev/null || sudo -n systemctl restart {{service}} 2>/dev/null || { echo COMMANDECK_NEEDS_ADMIN >&2; echo "Restarting a service needs admin rights."; echo "Easiest fix: save this machine's SSH password in Commandeck (Machines > edit) - admin actions then work automatically."; exit 1; }; sleep 2; systemctl status {{service}} --no-pager | head -8'''
+command = '''systemctl restart "{{service}}" 2>/dev/null || sudo -n systemctl restart "{{service}}" 2>/dev/null || { echo COMMANDECK_NEEDS_ADMIN >&2; echo "Restarting a service needs admin rights."; echo "Easiest fix: save this machine's admin password in Commandeck (Machines > edit) - admin actions then work automatically."; exit 1; }; sleep 2; systemctl status "{{service}}" --no-pager | head -8'''
 icon_name = "arrow-clockwise"
 color = "#f8e45c"
 show_output = true
@@ -102,7 +111,7 @@ tooltip = "Asks for a systemd service name, restarts it, then reports its new st
 [[button]]
 id = "hss-023"
 name = "Stop a service"
-command = '''systemctl stop {{service}} 2>/dev/null || sudo -n systemctl stop {{service}} 2>/dev/null || { echo COMMANDECK_NEEDS_ADMIN >&2; echo "Stopping a service needs admin rights."; echo "Easiest fix: save this machine's SSH password in Commandeck (Machines > edit) - admin actions then work automatically."; exit 1; }; sleep 2; systemctl is-active {{service}}; echo "(inactive = stopped)"'''
+command = '''systemctl stop "{{service}}" 2>/dev/null || sudo -n systemctl stop "{{service}}" 2>/dev/null || { echo COMMANDECK_NEEDS_ADMIN >&2; echo "Stopping a service needs admin rights."; echo "Easiest fix: save this machine's admin password in Commandeck (Machines > edit) - admin actions then work automatically."; exit 1; }; sleep 2; systemctl is-active "{{service}}"; echo "(inactive = stopped)"'''
 icon_name = "power"
 color = "#f66151"
 show_output = true
@@ -113,7 +122,7 @@ tooltip = "Asks for a systemd service name, then stops it"
 [[button]]
 id = "hss-031"
 name = "Public IP"
-command = "curl -s ifconfig.me"
+command = '''ip=$(curl -fsS --max-time 10 https://ifconfig.me 2>/dev/null || wget -qO- --timeout=10 https://ifconfig.me 2>/dev/null); [ -n "$ip" ] && printf '%s\n' "$ip" || { echo "Could not reach ifconfig.me - is this server online?"; exit 1; }'''
 icon_name = "broadcast"
 color = "#57e389"
 show_output = true
