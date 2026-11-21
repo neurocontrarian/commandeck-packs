@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "plex-docker"
 name = "Plex (Docker)"
-pack_ver = "1.0.6"
+pack_ver = "1.0.7"
 os = "linux"
 category = "Plex"
 description = "The questions you would otherwise SSH in for: is it running, why is it busy, what does the log say - plus restart, update, rescan a library and check the database. For a Plex Media Server running in a Docker container."
@@ -32,7 +32,7 @@ tooltip = "Noisy drives or a hot processor? This answers it: a video being conve
 [[button]]
 id = "plx-030"
 name = "Resources right now"
-command = '''sudo docker ps >/dev/null || exit $?; P=$(sudo docker ps --format '{{.Names}}|{{.Image}}' | awk -F'|' 'tolower($2) ~ /plex/ {print $1; exit}'); [ -n "$P" ] || { echo "No Plex container is running on this machine."; exit 1; }; sudo docker stats --no-stream "$P"'''
+command = '''sudo docker ps >/dev/null || exit $?; P=$(sudo docker ps --format '{{.Names}}|{{.Image}}' | awk -F'|' 'tolower($2) ~ /plex/ {print $1; exit}'); [ -n "$P" ] || { echo "No Plex container is running on this machine."; exit 1; }; sudo docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}' "$P"'''
 icon_name = "activity"
 color = "#8ff0a4"
 show_output = true

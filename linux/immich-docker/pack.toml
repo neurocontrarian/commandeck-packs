@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "immich-docker"
 name = "Immich (Docker)"
-pack_ver = "1.0.3"
+pack_ver = "1.0.4"
 os = "linux"
 category = "Immich"
 description = "The questions you would otherwise SSH in for: is every part running, where did the disk space go, are the database backups really happening - plus a safe update and the user list. For Immich running with Docker (compose or Portainer)."
@@ -122,7 +122,7 @@ tooltip = "Asks Immich's own tool whether its database has every change an updat
 [[button]]
 id = "imm-130"
 name = "Resources right now"
-command = '''sudo docker ps >/dev/null || exit $?; S=$(sudo docker ps --format '{{.Names}}|{{.Image}}' | awk -F'|' 'tolower($2) ~ /immich-server/ {print $1; exit}'); [ -n "$S" ] || { echo "The Immich server container is not running."; exit 1; }; proj=$(sudo docker inspect -f '{{index .Config.Labels "com.docker.compose.project"}}' "$S"); if [ -n "$proj" ]; then n=$(sudo docker ps --filter "label=com.docker.compose.project=$proj" --format '{{.Names}}'); else n="$S"; fi; sudo docker stats --no-stream $n'''
+command = '''sudo docker ps >/dev/null || exit $?; S=$(sudo docker ps --format '{{.Names}}|{{.Image}}' | awk -F'|' 'tolower($2) ~ /immich-server/ {print $1; exit}'); [ -n "$S" ] || { echo "The Immich server container is not running."; exit 1; }; proj=$(sudo docker inspect -f '{{index .Config.Labels "com.docker.compose.project"}}' "$S"); if [ -n "$proj" ]; then n=$(sudo docker ps --filter "label=com.docker.compose.project=$proj" --format '{{.Names}}'); else n="$S"; fi; sudo docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}' $n'''
 icon_name = "memory"
 color = "#8ff0a4"
 show_output = true

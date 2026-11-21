@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "home-server-starter"
 name = "Home Server Starter"
-pack_ver = "1.4.0"
+pack_ver = "1.4.1"
 os = "linux"
 category = "Home Server"
 description = "One-click maintenance for a Docker home server over SSH: containers, services, connectivity. Pairs with the Linux defaults."
@@ -23,7 +23,7 @@ tooltip = "List currently running Docker containers"
 [[button]]
 id = "hss-011"
 name = "Container resources"
-command = "sudo docker stats --no-stream"
+command = "sudo docker stats --no-stream --format 'table {{.Name}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\\t{{.MemPerc}}'"
 icon_name = "activity"
 color = "#8ff0a4"
 show_output = true

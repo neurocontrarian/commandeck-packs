@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "home-assistant-docker"
 name = "Home Assistant (Docker)"
-pack_ver = "1.0.1"
+pack_ver = "1.0.2"
 os = "linux"
 category = "Home Assistant"
 description = "The questions you would otherwise SSH in for: is it running, is my configuration valid, what failed to start, is my Zigbee stick seen, are backups happening - plus a restart that checks the configuration first and an update that wants a fresh backup. For Home Assistant running in a Docker container."
@@ -97,7 +97,7 @@ tooltip = "Finds the newest Home Assistant backup and says how old it is, instea
 [[button]]
 id = "has-090"
 name = "Resources right now"
-command = '''sudo docker ps >/dev/null || exit $?; H=$(sudo docker ps --format '{{.Names}}|{{.Image}}' | awk -F'|' 'tolower($2) ~ /(^|\/)home-?assistant(:|@|$)/ {print $1; exit}'); [ -n "$H" ] || { echo "The Home Assistant container is not running."; exit 1; }; sudo docker stats --no-stream "$H"'''
+command = '''sudo docker ps >/dev/null || exit $?; H=$(sudo docker ps --format '{{.Names}}|{{.Image}}' | awk -F'|' 'tolower($2) ~ /(^|\/)home-?assistant(:|@|$)/ {print $1; exit}'); [ -n "$H" ] || { echo "The Home Assistant container is not running."; exit 1; }; sudo docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}' "$H"'''
 icon_name = "memory"
 color = "#8ff0a4"
 show_output = true
