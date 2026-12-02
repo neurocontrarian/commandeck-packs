@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "batocera"
 name = "Batocera"
-pack_ver = "1.0.11"
+pack_ver = "1.0.12"
 os = "linux"
 category = "Batocera"
 description = "The retro gaming box under the TV, answered from your desk or your phone: which game is running, why one refused to start, what fills the disk, which pads are seen - plus close a stuck game, rescue a black screen and shut down cleanly."
@@ -24,7 +24,7 @@ tooltip = "Which Batocera version, which machine, how hot the processor is and h
 
 [[button]]
 id = "bat-020"
-name = "Debug (es_launch_stderr.log)"
+name = "Last game launch log"
 command = '''f=/userdata/system/logs/es_launch_stderr.log; if [ ! -s "$f" ]; then echo "Nothing recorded yet: $f is empty or missing."; echo "This log fills up each time a game is launched, so an empty one means nothing has been started since the last reboot."; exit 0; fi; echo "=== Suspicious lines from the last launch ==="; err=$(grep -iE "error|failed|missing|not found|no such file|denied|unsupported|segmentation" "$f" | tail -15); if [ -n "$err" ]; then echo "$err"; else echo "None - as far as this log goes, the last game started fine."; fi; echo; echo "=== Last 25 lines, raw ==="; tail -25 "$f"'''
 icon_name = "exclamation-triangle"
 color = "#ffbe6f"
@@ -35,7 +35,7 @@ tooltip = "Batocera keeps the output of the last game it launched. A missing BIO
 
 [[button]]
 id = "bat-025"
-name = "Debug (es_log.txt)"
+name = "Menu log (for help)"
 command = '''f=""; for c in /userdata/system/configs/emulationstation/es_log.txt /userdata/system/logs/es_log.txt; do [ -s "$c" ] && { f=$c; break; }; done; if [ -z "$f" ]; then for c in $(find /userdata/system -maxdepth 4 -name "es_log*.txt" 2>/dev/null); do [ -s "$c" ] && { f=$c; break; }; done; fi; if [ -z "$f" ]; then echo "EmulationStation is not writing a log on this box right now."; echo; echo "Turn it on, then run this button again:"; echo "  MAIN MENU > SYSTEM SETTINGS > FRONTEND DEVELOPER SETTINGS > LOG LEVEL"; echo "  set it to debug, then use the \"Restart the menu\" button."; echo; echo "=== Logs that DO exist right now ==="; out=$(ls -lt /userdata/system/logs/ 2>/dev/null | tail -n +2 | head -12); [ -n "$out" ] && echo "$out" || echo "None - /userdata/system/logs/ is empty or missing."; exit 0; fi; echo "File: $f"; ls -l "$f" | awk '{print "Last written: " $6 " " $7 " " $8}'; echo; echo "=== Suspicious lines ==="; err=$(grep -iE "error|failed|warn|missing|not found|no such file|denied|unable|exception" "$f" | tail -15); if [ -n "$err" ]; then echo "$err"; else echo "None - EmulationStation logged nothing that looks like trouble."; fi; echo; echo "=== Last 30 lines, raw ==="; tail -30 "$f"; echo; echo "This is the file Batocera support asks for first. Use Copy to paste it into your post."'''
 icon_name = "journal-text"
 color = "#ffbe6f"
@@ -161,7 +161,7 @@ tooltip = "Second step when the interface itself is stuck, or after adding ROMs 
 
 [[button]]
 id = "bat-110"
-name = "Live monitor (htop)"
+name = "Live activity monitor"
 command = '''command -v htop >/dev/null 2>&1 && exec htop; command -v top >/dev/null 2>&1 && exec top; echo "Neither htop nor top is on this Batocera build."; echo "Use the \"Batocera system info\" button for a one-shot summary."; exit 1'''
 icon_name = "cpu"
 color = "#8ff0a4"
@@ -172,8 +172,8 @@ tooltip = "CPU, memory and processes updating live while a game runs - the way t
 
 [[button]]
 id = "bat-115"
-name = "Graphical monitor (btop)"
-command = '''command -v btop >/dev/null 2>&1 || { echo "btop is not part of this Batocera build."; echo "Use the \"Live monitor (htop)\" button instead."; exit 1; }; btop --utf-force 2>/dev/null || btop --force-utf 2>/dev/null || btop'''
+name = "Live activity graphs"
+command = '''command -v btop >/dev/null 2>&1 || { echo "btop is not part of this Batocera build."; echo "Use the \"Live activity monitor\" button instead."; exit 1; }; btop --utf-force 2>/dev/null || btop --force-utf 2>/dev/null || btop'''
 icon_name = "activity"
 color = "#8ff0a4"
 execution_mode = "terminal"

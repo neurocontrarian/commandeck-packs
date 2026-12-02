@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "linux-essentials"
 name = "Linux Essentials"
-pack_ver = "1.7.7"
+pack_ver = "1.7.8"
 os = "linux"
 category = "Linux Essentials"
 description = "Core system info, logs and maintenance actions."
@@ -69,7 +69,7 @@ os = "linux"
 
 [[button]]
 id = "system-journal"
-name = "System Journal"
+name = "Recent system log"
 command = "journalctl -n 50 --no-pager"
 icon_name = "journal-text"
 color = "#ffa348"
@@ -80,7 +80,7 @@ os = "linux"
 
 [[button]]
 id = "kernel-messages"
-name = "Kernel Messages"
+name = "Hardware messages"
 command = "out=$(journalctl -q -k -n 30 --no-pager 2>/dev/null); [ -z \"$out\" ] && out=$(dmesg 2>/dev/null | tail -30); [ -z \"$out\" ] && out=$(sudo -n journalctl -q -k -n 30 --no-pager 2>/dev/null); if [ -n \"$out\" ]; then echo \"$out\"; else echo COMMANDECK_NEEDS_ADMIN >&2; echo 'Reading the kernel log needs admin rights.'; echo 'Easiest fix: save this machine'\\''s admin password in Commandeck (Machines > edit) - admin actions then work automatically.'; exit 1; fi"
 icon_name = "cpu"
 color = "#ffa348"

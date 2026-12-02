@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "macos-essentials"
 name = "macOS Essentials"
-pack_ver = "1.7.7"
+pack_ver = "1.7.8"
 os = "macos"
 category = "macOS Essentials"
 description = "Core system info, logs and maintenance actions."
@@ -81,7 +81,7 @@ os = "macos"
 
 [[button]]
 id = "kernel-messages"
-name = "Kernel Messages"
+name = "Hardware messages"
 command = "log show --last 30m --predicate 'process == \"kernel\"' --style compact 2>/dev/null | tail -n 30"
 icon_name = "cpu"
 color = "#ffa348"

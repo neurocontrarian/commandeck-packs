@@ -14,7 +14,7 @@
         "ssh",
         "diagnostics"
       ],
-      "pack_ver": "1.0.11",
+      "pack_ver": "1.0.12",
       "path": "linux/batocera/pack.toml",
       "sig": "linux/batocera/pack.sig",
       "signed": true
@@ -44,7 +44,7 @@
         "defaults",
         "essentials"
       ],
-      "pack_ver": "1.7.7",
+      "pack_ver": "1.7.8",
       "path": "linux/essentials/pack.toml",
       "sig": "linux/essentials/pack.sig",
       "signed": true
@@ -58,7 +58,7 @@
         "defaults",
         "hardware"
       ],
-      "pack_ver": "1.7.7",
+      "pack_ver": "1.7.8",
       "path": "linux/hardware/pack.toml",
       "sig": "linux/hardware/pack.sig",
       "signed": true
@@ -161,7 +161,7 @@
         "defaults",
         "network"
       ],
-      "pack_ver": "1.7.7",
+      "pack_ver": "1.7.8",
       "path": "linux/network/pack.toml",
       "sig": "linux/network/pack.sig",
       "signed": true
@@ -227,7 +227,7 @@
         "defaults",
         "essentials"
       ],
-      "pack_ver": "1.7.7",
+      "pack_ver": "1.7.8",
       "path": "macos/essentials/pack.toml",
       "sig": "macos/essentials/pack.sig",
       "signed": true
@@ -241,7 +241,7 @@
         "defaults",
         "hardware"
       ],
-      "pack_ver": "1.7.7",
+      "pack_ver": "1.7.8",
       "path": "macos/hardware/pack.toml",
       "sig": "macos/hardware/pack.sig",
       "signed": true
@@ -255,7 +255,7 @@
         "defaults",
         "network"
       ],
-      "pack_ver": "1.7.7",
+      "pack_ver": "1.7.8",
       "path": "macos/network/pack.toml",
       "sig": "macos/network/pack.sig",
       "signed": true
@@ -285,7 +285,7 @@
         "defaults",
         "essentials"
       ],
-      "pack_ver": "1.7.7",
+      "pack_ver": "1.7.8",
       "path": "windows/essentials/pack.toml",
       "sig": "windows/essentials/pack.sig",
       "signed": true
@@ -299,7 +299,7 @@
         "defaults",
         "hardware"
       ],
-      "pack_ver": "1.7.7",
+      "pack_ver": "1.7.8",
       "path": "windows/hardware/pack.toml",
       "sig": "windows/hardware/pack.sig",
       "signed": true
@@ -313,7 +313,7 @@
         "defaults",
         "network"
       ],
-      "pack_ver": "1.7.7",
+      "pack_ver": "1.7.8",
       "path": "windows/network/pack.toml",
       "sig": "windows/network/pack.sig",
       "signed": true
