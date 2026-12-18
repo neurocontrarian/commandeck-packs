@@ -3,7 +3,7 @@ version = 1
 [pack]
 pack_id = "linux-network"
 name = "Network"
-pack_ver = "1.7.8"
+pack_ver = "1.7.9"
 os = "linux"
 category = "Network"
 description = "Interfaces, ports and connection diagnostics."
@@ -41,17 +41,6 @@ command = "ss -tulpn"
 icon_name = "broadcast"
 color = "#57e389"
 tooltip = "List all open TCP/UDP ports and the processes using them"
-show_output = true
-category = "Network"
-os = "linux"
-
-[[button]]
-id = "listening-services"
-name = "Listening Services"
-command = "ss -tlnp"
-icon_name = "broadcast"
-color = "#57e389"
-tooltip = "List all services listening on TCP ports"
 show_output = true
 category = "Network"
 os = "linux"
